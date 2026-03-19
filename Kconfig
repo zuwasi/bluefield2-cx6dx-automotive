@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "ConnectX-6 Dx Zephyr Application"
+
+rsource "drivers/ethernet/cx6/Kconfig.cx6"
+
+source "Kconfig.zephyr"

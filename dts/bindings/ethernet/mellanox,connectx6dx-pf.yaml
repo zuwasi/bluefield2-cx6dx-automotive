@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+description: NVIDIA ConnectX-6 Dx Ethernet PF driver
+compatible: "mellanox,connectx6dx-pf"
+include: [ethernet-controller.yaml, pcie-device.yaml]
+properties:
+  reg:
+    required: true
+  msix-vectors:
+    type: int
+    default: 1
+    description: Number of MSI-X vectors
+  tx-ring-size:
+    type: int
+    default: 64
+    description: TX ring size (power of 2)
+  rx-ring-size:
+    type: int
+    default: 64
+    description: RX ring size (power of 2)

@@ -1,0 +1,5 @@
+tests:
+  drivers.ethernet.cx6.unit:
+    tags: drivers ethernet
+    platform_allow: native_sim
+    harness: ztest

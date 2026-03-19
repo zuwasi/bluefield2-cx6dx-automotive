@@ -1,0 +1,12 @@
+build/
+*.o
+*.gcno
+*.gcda
+*.gcov
+__pycache__/
+.cpptest/
+twister-out*/
+cx6_unit_tests
+cx6_unit_tests_cov
+test_runner
+cx6_build.bdf

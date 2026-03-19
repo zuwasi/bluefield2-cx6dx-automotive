@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: Apache-2.0
+
+menuconfig ETH_CX6_DX
+	bool "NVIDIA ConnectX-6 Dx Ethernet driver"
+	depends on NETWORKING
+	depends on NET_L2_ETHERNET
+	help
+	  Enable the clean-room ConnectX-6 Dx PF Ethernet driver
+	  for Zephyr RTOS. Safety-oriented, MISRA C:2023 compliant.
+
+if ETH_CX6_DX
+
+config ETH_CX6_DX_LOG_LEVEL
+	int "Log level for CX6 Dx driver"
+	default 3
+	range 0 4
+
+config ETH_CX6_DX_TX_RING_SIZE
+	int "TX ring size (must be power of 2)"
+	default 64
+	range 16 1024
+
+config ETH_CX6_DX_RX_RING_SIZE
+	int "RX ring size (must be power of 2)"
+	default 64
+	range 16 1024
+
+config ETH_CX6_DX_CQ_SIZE
+	int "Completion queue ring size"
+	default 128
+	range 32 2048
+
+config ETH_CX6_DX_EQ_SIZE
+	int "Event queue ring size"
+	default 64
+	range 32 1024
+
+config ETH_CX6_DX_TX_BUF_SIZE
+	int "TX DMA buffer size in bytes"
+	default 1600
+	range 256 9216
+
+config ETH_CX6_DX_RX_BUF_SIZE
+	int "RX DMA buffer size in bytes"
+	default 1600
+	range 256 9216
+
+config ETH_CX6_DX_INIT_TIMEOUT_MS
+	int "FW initialization timeout in milliseconds"
+	default 5000
+	range 100 60000
+
+config ETH_CX6_DX_POLL_BUDGET
+	int "CQ poll budget per bottom-half"
+	default 32
+	range 1 512
+
+config ETH_CX6_DX_FW_PAGES_MAX
+	int "Maximum firmware pages to provide"
+	default 32
+	range 4 256
+
+config ETH_CX6_DX_CMD_TIMEOUT_MS
+	int "Command execution timeout in milliseconds"
+	default 10000
+	range 1000 60000
+
+endif # ETH_CX6_DX
